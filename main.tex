@@ -143,11 +143,11 @@ Misviz 003 is labeled non-misleading, but both models flag it (Figure~\ref{fig:m
 \end{figure}
 
 \section{Discussion \& Conclusion}
-On the common valid set of 99 charts, higher recall brings a larger false-alarm burden. MiMo detects 54/57 misleading charts but flags 27/42 normal charts; GLM misses more misleading charts while reducing false alarms. Pair consistency adds a stricter test because each normal--misleading pair shares data: only 4 MiMo and 7 GLM pairs are fully correct. Reporting these measures together reveals trade-offs that raw accuracy hides and helps assess whether a model could assist a chart reviewer.
+On the common valid set of 99 charts, higher recall brings a larger false-alarm burden. MiMo detects 54/57 misleading charts but flags 27/42 normal charts; GLM misses more misleading charts while reducing false alarms. Pair consistency adds a stricter test because each normal--misleading pair shares data: only 4 MiMo and 7 GLM pairs are fully correct. Reporting these measures together reveals trade-offs that raw accuracy hides.
 
 The cases show why a critique must connect a design choice to a reading task. A useful warning should identify the affected inference, cite visible evidence, and propose a repair. Prior work finds task-dependent effects of truncated axes~\cite{correll2020truncating}, changes in detection under different prompt definitions~\cite{alexander2024gpt4}, and the value of actionable design feedback~\cite{shin2024visualizationary}.
 
-These findings have limits. We test two models on 99 jointly valid charts from 100 sampled; the common Misviz subset has only six normal charts. Source labels follow different criteria, and image-only prompting omits surrounding text and the original CALVI questions, which may change the intended reading~\cite{masry2022chartqa}. We did not obtain human ratings of explanation correctness or usefulness. Future work should add task annotations, expert critique ratings, prompt comparisons, and tests of whether model feedback improves revised charts.
+These findings have limits. We test two models on 99 jointly valid charts from 100 sampled; the common Misviz subset has only six normal charts. Source labels follow different criteria, and image-only prompting omits surrounding text and the original CALVI questions, which may change the intended reading~\cite{masry2022chartqa}. We did not obtain human ratings of explanation correctness or usefulness. Future work should add task annotations, expert critique ratings, prompt comparisons, and tests of whether model feedback improves revised charts. \emph{Disclosure of AI use:} an AI assistant polished the language only; all design, data, analysis, and claims are the authors' own.
 
 \clearpage
 
