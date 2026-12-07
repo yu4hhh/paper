@@ -1,6 +1,6 @@
 # Results figures
 
-`main.tex` includes `error_profiles.pdf`, `brick_pair_predictions.png`, and the complete `misviz_003_false_positive.png` image. `error_profiles.png` is a preview of the same vector figure.
+`main.tex` includes `error_profiles.pdf`, `brick_pair_predictions.png`, and the complete, unannotated `misviz_003_false_positive.png` image. Model verdicts for the Misviz case appear in the caption and body text. `error_profiles.png` is a preview of the same vector figure.
 `source_balanced_accuracy.png` is a graphical alternative to Table 2; do not use both in a short paper unless space permits.
 `misviz_003_false_positive.png` is the full source image for the false-positive example in Section 3.3 and can also be used in a poster or supplement.
 

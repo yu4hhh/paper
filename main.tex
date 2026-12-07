@@ -143,17 +143,8 @@ Misviz chart 003 is labeled non-misleading (Figure~\ref{fig:misviz-case}). Both 
 
 \begin{figure}[H]
   \centering
-  \begin{minipage}[c]{0.38\columnwidth}
-    \includegraphics[width=\linewidth]{figs/misviz_003_false_positive.png}
-  \end{minipage}\hfill
-  \begin{minipage}[c]{0.58\columnwidth}
-    \scriptsize
-    \textbf{Source task:} when activities peak\\[2pt]
-    \textbf{Dataset label:} non-misleading\\[2pt]
-    \textbf{Both models:} misleading\\[2pt]
-    \textbf{Raised issue:} no absolute-count scale
-  \end{minipage}
-  \caption{Misviz 003: both models target a possible count comparison, although the chart foregrounds peak timing. The complete original chart is shown at left~\cite{misviz2026}.}
+  \includegraphics[height=1.7in,keepaspectratio]{figs/misviz_003_false_positive.png}
+  \caption{Misviz 003 is labeled non-misleading, but both models flag its missing absolute-count scale. The complete chart emphasizes peak timing~\cite{misviz2026}.}
   \label{fig:misviz-case}
 \end{figure}
 
