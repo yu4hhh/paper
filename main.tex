@@ -122,7 +122,7 @@ Balanced accuracy is highest on CALVI and lowest on Misviz (Table~\ref{tab:sourc
   \par\smallskip{\footnotesize One normal Misviz chart is excluded for both models.}
 \end{table}
 
-\subsection{Paired Distinction and an Illustrative Error}
+\subsection{Paired-chart Analysis}
 On the 24 VisDeception pairs, MiMo gets both charts right in 4 pairs and GLM in 7. MiMo flags 24 misleading members and 20 normal members; GLM flags 20 and 14. In Figure~\ref{fig:brick-pair}, both accept the normal brick-production chart, but only MiMo flags the altered axis. Recall thus overstates paired discrimination.
 
 \begin{figure}[H]
@@ -132,6 +132,7 @@ On the 24 VisDeception pairs, MiMo gets both charts right in 4 pairs and GLM in 
   \label{fig:brick-pair}
 \end{figure}
 
+\subsection{A False-Positive Case}
 Both models flag the normal Misviz ridgeline chart 003 (Figure~\ref{fig:misviz-case}), citing its missing absolute-count scale. This objection assumes a count-comparison task; the chart emphasizes peak time.
 
 \begin{figure}[H]
