@@ -1,0 +1,102 @@
+\documentclass[journal]{vgtc}
+
+\onlineid{0}
+\vgtccategory{Research}
+
+\graphicspath{{figs/}{figures/}{./}}
+\DeclareGraphicsExtensions{.pdf,.png,.jpg,.jpeg}
+\usepackage{booktabs}
+\usepackage{mathptmx}
+
+\title{Can Multimodal LLMs Detect and Critique Misleading Visualizations?}
+
+\author{Xue Cui, Guanze Chen, Junqiu Yu, Yusi Huang, Yang Hu, and Siye Wang}
+
+\authorfooter{
+  \item Group G08. All authors are with the School of Data Science, Fudan University.
+}
+
+\abstract{%
+Misleading visualizations distort readers' understanding through truncated axes, dual axes, 3D effects, and similar designs.
+Multimodal large language models (MLLMs) are widely used for chart understanding, but whether they can flag misleading designs and explain them has not been examined across data sources.
+We sample 100 charts (43 normal, 57 misleading) from VisDeception, Misviz, and CALVI, and ask models, given only the image and a structured prompt, to judge whether each chart is misleading and to report evidence, causes, likely misreadings, and fixes.
+We evaluate MiMo-V2.6-Flash and GLM-5.3-Flash.
+Both reach high recall on misleading charts (94.7\% and 78.9\%) but also high false positive rates on normal charts (65.1\% and 42.9\%), giving balanced accuracies of only 64.8\% and 68.0\%.
+Of the 24 VisDeception pairs, only 4 and 7 are judged correctly on both charts.
+Current models tend to find fault with any chart and fail to separate evidence-based deception from ordinary design choices.
+}
+
+\keywords{Misleading visualization, multimodal large language models, chart critique, visualization literacy}
+
+\begin{document}
+
+\firstsection{Introduction}
+
+\maketitle
+
+Misleading visualizations are common in news, social media, and business reports.
+Pandey et al.\ showed that simple distortions such as truncated axes and exaggerated area encodings change readers' judgments~\cite{pandey2015deceptive}, and Lo et al.\ found that real-world deception stems from both deliberate manipulation and unintentional design errors~\cite{lo2022misinformed}.
+CALVI treats recognizing such traps as part of visualization literacy~\cite{ge2023calvi}.
+
+As MLLMs are applied to chart question answering, generation, and automated review, it is unclear whether they can read charts critically themselves.
+VisDeception pairs normal and misleading charts drawn from the same data and shows that misleading designs lower the QA accuracy of vision-language models~\cite{visdeception2025}, measuring how much models are \emph{misled}.
+Misviz collects real-world charts and frames detection as classification~\cite{misviz2026}.
+Each study uses a single data source and scores answers or labels only; neither asks whether a model can explain \emph{why} a chart misleads, what misreading it causes, and how to fix it.
+
+We shift the question from whether models are misled to whether they can audit charts. Our contributions are:
+(1) a 100-chart cross-source benchmark stratified from three differently constructed datasets, preserving the VisDeception pairs;
+(2) a structured critique prompt that requires a verdict with evidence, cause, misreading, and fix, and explicitly allows a ``not misleading'' verdict;
+(3) an evaluation of two MLLMs using balanced accuracy, false positive rate, and pair consistency, which reveals a high-recall, high-false-positive tendency.
+
+\section{Approach / Method}
+
+\subsection{Data and Sampling}
+We sample from three public datasets (Table~\ref{tab:data}) with random seed 42.
+From VisDeception we draw 3 normal--misleading pairs for each of its 8 deception types.
+From Misviz we exclude charts with multiple misleading factors and stratify by type; 11 types remain because some source links are broken.
+From CALVI we draw 12 normal and 12 misleading charts covering diverse types.
+Files are renamed so that names carry no label information, and the original binary labels serve as ground truth.
+
+\begin{table}[tb]
+  \caption{Composition of the evaluation set. Results are reported per dataset.}
+  \label{tab:data}
+  \scriptsize
+  \centering
+  \begin{tabular}{llrrr}
+    \toprule
+    Dataset & Source & Normal & Misl. & Total \\
+    \midrule
+    VisDeception~\cite{visdeception2025} & Paired synthetic, 8 types & 24 & 24 & 48 \\
+    Misviz~\cite{misviz2026} & Real-world, 11 types & 7 & 21 & 28 \\
+    CALVI~\cite{ge2023calvi} & Literacy test items & 12 & 12 & 24 \\
+    \midrule
+    Total & & 43 & 57 & 100 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\subsection{Task and Prompt}
+Each request contains one image and the same prompt, with no dataset name, label, deception type, pairing, or CALVI question.
+The prompt casts the model as a visualization reviewer and lists aspects to check, such as axis range and direction, size--value correspondence, color and legend, dual axes and 3D, and ordering and aggregation.
+To discourage forced fault-finding, it states that a chart may be fine, that a non-zero baseline or dual axes alone do not prove deception, and that the model must not invent data or intent not visible in the image.
+The model returns JSON with a boolean verdict, confidence, an overall assessment, per-issue entries (type, evidence, cause, misreading, fix), and limitations.
+
+\subsection{Models and Settings}
+We evaluate MiMo-V2.6-Flash and GLM-5.3-Flash with identical images, prompt, and parameters (temperature 0, 8192 output tokens, raised to 16384 only for truncated requests), querying each chart independently.
+MiMo returns 100/100 valid responses and GLM 99/100, with one chart persistently truncated.
+
+\subsection{Metrics}
+Treating misleading charts as positive, we compute accuracy, recall, false positive rate (FPR, the share of normal charts judged misleading), and balanced accuracy (the mean of recall and specificity).
+Because Misviz is imbalanced, balanced accuracy and FPR are our primary metrics, reported per dataset.
+For VisDeception we also report pair consistency, the share of pairs in which both charts are judged correctly, which separates real detection from labeling everything as misleading.
+
+\section{Results / Findings}
+% TODO (teammate): results or findings, including the core figure.
+
+\section{Discussion \& Conclusion}
+% TODO (teammate): value, limitations, future work; disclose substantive AI tool use if applicable.
+
+\bibliographystyle{abbrv-doi-hyperref}
+\bibliography{refs}
+
+\end{document}
