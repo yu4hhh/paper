@@ -123,7 +123,7 @@ Balanced accuracy is highest on CALVI and lowest on Misviz (Table~\ref{tab:sourc
 \end{table}
 
 \subsection{Paired-chart Analysis}
-On the 24 VisDeception pairs, MiMo gets both charts right in 4 pairs and GLM in 7. MiMo flags 24 misleading members and 20 normal members; GLM flags 20 and 14. In Figure~\ref{fig:brick-pair}, both accept the normal brick-production chart, but only MiMo flags the altered axis. Recall thus overstates paired discrimination.
+On the 24 VisDeception pairs, MiMo gets both charts right in 4 pairs and GLM in 7. MiMo flags 24 misleading members and 20 normal members; GLM flags 20 and 14. Figure~\ref{fig:brick-pair} holds brick-production values constant while narrowing the misleading version's vertical range around the data. Both models accept the zero-baseline chart. MiMo flags the altered range as exaggerating the trend; GLM notices the nonzero baseline but considers it acceptable for a line chart. Their disagreement reflects different thresholds for judging that axis choice.
 
 \begin{figure}[H]
   \centering
@@ -133,7 +133,7 @@ On the 24 VisDeception pairs, MiMo gets both charts right in 4 pairs and GLM in 
 \end{figure}
 
 \subsection{A False-Positive Case}
-Both models flag the normal Misviz ridgeline chart 003 (Figure~\ref{fig:misviz-case}), citing its missing absolute-count scale. This objection assumes a count-comparison task; the chart emphasizes peak time.
+Misviz 003 is labeled non-misleading, but both models flag it (Figure~\ref{fig:misviz-case}). They object to the missing absolute-count scale and the difficulty of comparing participation across sports. That concern would matter for a count-comparison task. The chart, however, mainly shows when each activity peaks during the day. Treating a possible secondary comparison as its main purpose produces a false positive relative to the dataset label.
 
 \begin{figure}[H]
   \centering
@@ -145,7 +145,7 @@ Both models flag the normal Misviz ridgeline chart 003 (Figure~\ref{fig:misviz-c
 \section{Discussion \& Conclusion}
 On the common valid set of 99 charts, higher recall brings a larger false-alarm burden. MiMo detects 54/57 misleading charts but flags 27/42 normal charts; GLM misses more misleading charts while reducing false alarms. Pair consistency adds a stricter test because each normal--misleading pair shares data: only 4 MiMo and 7 GLM pairs are fully correct. Reporting these measures together reveals trade-offs that raw accuracy hides and helps assess whether a model could assist a chart reviewer.
 
-The cases show why a critique must connect a design choice to a reading task. In the brick pair, changing the vertical range alters the apparent size of the trend. In Misviz 003, the models' count-scale objection is plausible for comparing participation, but the chart foregrounds peak timing. A useful warning should identify the affected inference, cite visible evidence, and propose a repair. Prior work finds task-dependent effects of truncated axes~\cite{correll2020truncating}, changes in detection under different prompt definitions~\cite{alexander2024gpt4}, and the value of actionable design feedback~\cite{shin2024visualizationary}.
+The cases show why a critique must connect a design choice to a reading task. A useful warning should identify the affected inference, cite visible evidence, and propose a repair. Prior work finds task-dependent effects of truncated axes~\cite{correll2020truncating}, changes in detection under different prompt definitions~\cite{alexander2024gpt4}, and the value of actionable design feedback~\cite{shin2024visualizationary}.
 
 These findings have limits. We test two models on 99 jointly valid charts from 100 sampled; the common Misviz subset has only six normal charts. Source labels follow different criteria, and image-only prompting omits surrounding text and the original CALVI questions, which may change the intended reading~\cite{masry2022chartqa}. We did not obtain human ratings of explanation correctness or usefulness. Future work should add task annotations, expert critique ratings, prompt comparisons, and tests of whether model feedback improves revised charts.
 
