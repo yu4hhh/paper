@@ -94,7 +94,7 @@ For VisDeception we also report pair consistency, the share of pairs in which bo
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=\textwidth]{figs/error_profiles.png}
+  \includegraphics[width=0.93\textwidth]{figs/error_profiles.png}
   \caption{Error profiles over valid responses. MiMo detects more misleading charts but raises more false alarms on normal charts. Both-chart correctness is measured on the same 24 VisDeception pairs for each model.}
   \label{fig:error-profiles}
 \end{figure*}
@@ -136,12 +136,28 @@ On the 24 VisDeception normal--misleading pairs, MiMo judges both members correc
   \label{fig:brick-pair}
 \end{figure}
 
-A complementary false alarm occurs on Misviz chart 003, labeled non-misleading. Both models warn that the ridgeline plot lacks an absolute-count scale for comparing participation across sports. That concern would matter for a count-comparison task, but the chart emphasizes when each activity peaks during the day. The verdict is therefore a false positive relative to the dataset label, while the explanation itself identifies a possible limitation for a different reading task. This case illustrates why an audit should state which interpretation a design affects rather than flagging any possible objection.
+Misviz chart 003, labeled non-misleading, offers a task-dependent false alarm (Figure~\ref{fig:misviz-case}). Both models warn that its ridgeline plot lacks an absolute-count scale for comparing sports. That concern is plausible for a count-comparison task, but the chart emphasizes peak time of day. Their verdict is therefore a false positive relative to the dataset label.
+
+\begin{figure}[H]
+  \centering
+  \begin{minipage}[c]{0.42\columnwidth}
+    \includegraphics[width=\linewidth,trim=600 770 70 650,clip]{figs/misviz_003_false_positive.png}
+  \end{minipage}\hfill
+  \begin{minipage}[c]{0.54\columnwidth}
+    \scriptsize
+    \textbf{Source task:} when activities peak\\[2pt]
+    \textbf{Dataset label:} non-misleading\\[2pt]
+    \textbf{Both models:} misleading\\[2pt]
+    \textbf{Raised issue:} no absolute-count scale
+  \end{minipage}
+  \caption{Misviz 003: the models target a possible count comparison, although the chart foregrounds peak timing. The left panel is a cropped excerpt of the original chart~\cite{misviz2026}.}
+  \label{fig:misviz-case}
+\end{figure}
 
 \section{Discussion \& Conclusion}
-High detection can impose a substantial review burden: MiMo finds 54/57 misleading charts but flags 28/43 normal charts, while GLM lowers both counts. FPR and pair consistency therefore supplement accuracy when evaluating a chart-review assistant. Our cases show that warnings should tie a visible feature to a specific misreading. This accords with evidence that truncated-axis effects depend on the reading task~\cite{correll2020truncating}; prompt definitions also affect detection~\cite{alexander2024gpt4}. A useful reviewer should name the affected task and propose an actionable fix~\cite{shin2024visualizationary}.
+High detection can impose a review burden: MiMo finds 54/57 misleading charts but flags 28/43 normal charts, while GLM lowers both counts. FPR and pair consistency supplement accuracy. Our cases show why warnings should name the affected reading task; truncated-axis effects depend on that task~\cite{correll2020truncating}, and prompt definitions affect detection~\cite{alexander2024gpt4}. Actionable repair advice remains a further goal~\cite{shin2024visualizationary}.
 
-Our evaluation covers two models and 100 images. The original CALVI questions and surrounding text were withheld, whereas question-grounded tasks such as ChartQA specify the intended reading~\cite{masry2022chartqa}. Sources differ in construction and label criteria, and Misviz has only seven normal charts. One GLM response is invalid, so aggregate rates use different denominators; pair tests use common charts. We did not obtain human ratings of explanation correctness or usefulness. Future work should add task annotations, expert judgments, and controlled prompt comparisons before treating these systems as autonomous auditors.
+Our evaluation covers two models and 100 images. We withheld the original CALVI questions and surrounding text, whereas ChartQA specifies the intended reading~\cite{masry2022chartqa}. Sources differ in construction and labeling, and Misviz has only seven normal charts. One GLM response is invalid; paired tests use common charts. Human ratings of explanation quality, task annotations, and controlled prompt comparisons remain for future work.
 
 \clearpage
 
