@@ -22,8 +22,8 @@
 Misleading visualizations distort readers' understanding through truncated axes, dual axes, 3D effects, and similar designs.
 Multimodal large language models (MLLMs) are widely used for chart understanding, but whether they can flag misleading designs and explain them has not been examined across data sources.
 We sample 100 charts (43 normal, 57 misleading) from VisDeception, Misviz, and CALVI, and ask models, given only the image and a structured prompt, to judge whether each chart is misleading and to report evidence, causes, likely misreadings, and fixes.
-We evaluate MiMo-V2.6-Flash and GLM-5.3-Flash.
-Both reach high recall on misleading charts (94.7\% and 78.9\%) but also high false positive rates on normal charts (65.1\% and 42.9\%), giving balanced accuracies of only 64.8\% and 68.0\%.
+We evaluate MiMo-V2.6-Flash and GLM-5.3-Flash on the 99 charts with valid responses from both models.
+Both reach high recall on misleading charts (94.7\% and 78.9\%) but also high false positive rates on normal charts (64.3\% and 42.9\%), giving balanced accuracies of 65.2\% and 68.0\%.
 Of the 24 VisDeception pairs, only 4 and 7 are judged correctly on both charts.
 In this sample, both models frequently flag normal charts, so high recall alone does not imply reliable chart auditing.
 }
@@ -61,7 +61,7 @@ From CALVI we draw 12 normal and 12 misleading charts covering diverse types.
 Files are renamed so that names carry no label information, and the original binary labels serve as ground truth.
 
 \begin{table}[tb]
-  \caption{Composition of the evaluation set. Results are reported per dataset.}
+  \caption{Composition of the 100-chart sampled set. Results use the 99 charts with valid responses from both models.}
   \label{tab:data}
   \scriptsize
   \centering
@@ -95,37 +95,37 @@ For VisDeception we also report pair consistency, the share of pairs in which bo
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.93\textwidth]{figs/error_profiles.png}
-  \caption{Error profiles over valid responses. MiMo detects more misleading charts but raises more false alarms on normal charts. Both-chart correctness is measured on the same 24 VisDeception pairs for each model.}
+  \includegraphics[width=0.93\textwidth]{figs/error_profiles.pdf}
+  \caption{Error profiles on the common valid set of 99 charts. MiMo detects more misleading charts but raises more false alarms on normal charts. Both-chart correctness is measured on the same 24 VisDeception pairs.}
   \label{fig:error-profiles}
 \end{figure*}
 
 \section{Results / Findings}
 
 \subsection{Detection and False Alarms}
-MiMo-V2.6-Flash identifies 54/57 misleading charts (94.7\% recall), versus 45/57 (78.9\%) for GLM-5.3-Flash (Figure~\ref{fig:error-profiles}). MiMo also flags 28/43 normal charts (65.1\% FPR), versus GLM's 18/42 (42.9\%). Their balanced accuracies are 64.8\% and 68.0\%, despite similar raw accuracies (69.0\% and 69.7\%). GLM's denominator excludes one truncated response to a normal Misviz chart. Both models receive the same 100 sampled charts; rates use each model's valid responses, while pair analysis uses common charts.
+On the 99 charts with valid responses from both models, MiMo-V2.6-Flash identifies 54/57 misleading charts (94.7\% recall), versus 45/57 (78.9\%) for GLM-5.3-Flash (Figure~\ref{fig:error-profiles}). MiMo flags 27/42 normal charts (64.3\% FPR), versus GLM's 18/42 (42.9\%). Both classify 69/99 charts correctly (69.7\% accuracy), but their balanced accuracies differ: 65.2\% for MiMo and 68.0\% for GLM. The excluded chart is one normal Misviz image for which GLM produced no valid response; it is omitted from both models' results.
 
 \subsection{Differences Across Data Sources}
-Balanced accuracy differs by source (Table~\ref{tab:source-ba}): both models perform best on CALVI and worst on Misviz. Misviz has only seven normal charts, one without a valid GLM response, so specificity is sensitive to individual examples. Because chart provenance, deception types, and label criteria differ, the source contrast is descriptive rather than causal.
-False alarms follow the same pattern. On VisDeception, MiMo flags 20/24 normal charts and GLM 14/24 (FPR 83.3\% and 58.3\%). On Misviz, the counts are 6/7 and 4/6 valid normal charts (85.7\% and 66.7\%). CALVI is markedly different: MiMo flags 2/12 normals and GLM none. Because Misviz contains 21 misleading but only seven normal charts, accuracy there can conceal weak rejection of normal charts.
+Balanced accuracy differs by source (Table~\ref{tab:source-ba}): both models perform best on CALVI and worst on Misviz. The common valid Misviz subset has only six normal charts, so specificity is sensitive to individual examples. Because chart provenance, deception types, and label criteria differ, the source contrast is descriptive rather than causal.
+False alarms follow the same pattern. On VisDeception, MiMo flags 20/24 normal charts and GLM 14/24 (FPR 83.3\% and 58.3\%). On the common Misviz subset, the counts are 5/6 and 4/6 (83.3\% and 66.7\%). CALVI is markedly different: MiMo flags 2/12 normals and GLM none. Because the common Misviz subset contains 21 misleading but only six normal charts, accuracy there can conceal weak rejection of normal charts.
 
 \begin{table}[H]
-  \caption{Balanced accuracy by source. $n$ is the shared number of sampled charts; rates use each model's valid responses.}
+  \caption{Balanced accuracy by source on charts with valid responses from both models. $n$ is the common valid count.}
   \label{tab:source-ba}
   \scriptsize
   \centering
   \begin{tabular}{lrrr}
     \toprule
-    Dataset & Sampled $n$ & MiMo BA & GLM BA \\
+    Dataset & Common $n$ & MiMo BA & GLM BA \\
     \midrule
     VisDeception & 48 & 58.3\% & 62.5\% \\
-    Misviz & 28 & 50.0\% & 54.8\% \\
+    Misviz & 27 & 51.2\% & 54.8\% \\
     CALVI & 24 & 91.7\% & 87.5\% \\
     \midrule
-    Overall & 100 & 64.8\% & 68.0\% \\
+    Overall & 99 & 65.2\% & 68.0\% \\
     \bottomrule
   \end{tabular}
-  \par\smallskip{\footnotesize MiMo: 100/100 valid overall, 28/28 on Misviz. GLM: 99/100 overall, 27/28 on Misviz.}
+  \par\smallskip{\footnotesize One normal Misviz chart lacks a valid GLM response and is excluded for both models. The sampled set has 100 charts.}
 \end{table}
 
 \subsection{Paired Distinction and an Illustrative Error}
@@ -158,9 +158,9 @@ Misviz chart 003 is labeled non-misleading (Figure~\ref{fig:misviz-case}). Both 
 \end{figure}
 
 \section{Discussion \& Conclusion}
-High recall also produces false alarms: MiMo finds 54/57 misleading charts but flags 28/43 normal charts. FPR and pair consistency add necessary context. Chart effects depend on the reading task~\cite{correll2020truncating}, and prompt definitions affect detection~\cite{alexander2024gpt4}. Future reviewers should give task-specific, actionable feedback~\cite{shin2024visualizationary}.
+On the common valid set of 99 charts, high recall also produces false alarms: MiMo finds 54/57 misleading charts but flags 27/42 normal charts. FPR and pair consistency add necessary context. Chart effects depend on the reading task~\cite{correll2020truncating}, and prompt definitions affect detection~\cite{alexander2024gpt4}. Future reviewers should give task-specific, actionable feedback~\cite{shin2024visualizationary}.
 
-Limits include two models, 100 charts, differing source labels, seven normal Misviz charts, omitted CALVI questions~\cite{masry2022chartqa}, and no human ratings of critique quality. Future work should test prompts and task-specific judgments.
+Limits include two models, 99 jointly valid charts from 100 sampled, differing source labels, six normal charts in the common Misviz subset, omitted CALVI questions~\cite{masry2022chartqa}, and no human ratings of critique quality. Future work should test prompts and task-specific judgments.
 
 \clearpage
 
