@@ -35,6 +35,7 @@ In this sample, both models frequently flag normal charts, so high recall alone 
 \firstsection{Introduction}
 
 \maketitle
+\raggedbottom
 
 Misleading visualizations are common in news, social media, and business reports.
 Pandey et al.\ showed that simple distortions such as truncated axes and exaggerated area encodings change readers' judgments~\cite{pandey2015deceptive}, and Lo et al.\ found that real-world deception stems from both deliberate manipulation and unintentional design errors~\cite{lo2022misinformed}.
@@ -106,6 +107,7 @@ MiMo-V2.6-Flash identifies 54/57 misleading charts (94.7\% recall), versus 45/57
 
 \subsection{Differences Across Data Sources}
 Balanced accuracy differs by source (Table~\ref{tab:source-ba}): both models perform best on CALVI and worst on Misviz. Misviz has only seven normal charts, one without a valid GLM response, so specificity is sensitive to individual examples. Because chart provenance, deception types, and label criteria differ, the source contrast is descriptive rather than causal.
+False alarms follow the same pattern. On VisDeception, MiMo flags 20/24 normal charts and GLM 14/24 (FPR 83.3\% and 58.3\%). On Misviz, the counts are 6/7 and 4/6 valid normal charts (85.7\% and 66.7\%). CALVI is markedly different: MiMo flags 2/12 normals and GLM none. Because Misviz contains 21 misleading but only seven normal charts, accuracy there can conceal weak rejection of normal charts.
 
 \begin{table}[H]
   \caption{Balanced accuracy by source. $n$ is the shared number of sampled charts; rates use each model's valid responses.}
@@ -128,6 +130,7 @@ Balanced accuracy differs by source (Table~\ref{tab:source-ba}): both models per
 
 \subsection{Paired Distinction and an Illustrative Error}
 On the 24 VisDeception normal--misleading pairs, MiMo judges both members correctly in only 4 pairs and GLM in 7. MiMo flags all 24 misleading members but also 20 normal members; GLM flags 20 misleading and 14 normal members. In Figure~\ref{fig:brick-pair}, both accept the normal brick-production chart, but only MiMo flags the version with a compressed vertical range. Recall alone thus overstates discrimination between paired designs.
+Because the charts in each pair share data, flagging both versions fails the pair even when the altered version is correctly detected.
 
 \begin{figure}[H]
   \centering
