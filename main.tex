@@ -90,7 +90,7 @@ Treating misleading charts as positive, we report accuracy and recall, with bala
 
 \begin{figure*}[!t]
   \centering
-  \includegraphics[width=0.76\textwidth]{figs/error_profiles.pdf}
+  \includegraphics[width=0.7\textwidth]{figs/error_profiles.pdf}
   \caption{Error profiles on the common valid set of 99 charts. MiMo detects more misleading charts but raises more false alarms on normal charts. Both-chart correctness is measured on the same 24 VisDeception pairs.}
   \label{fig:error-profiles}
 \end{figure*}
@@ -127,7 +127,7 @@ On the 24 VisDeception pairs, MiMo gets both charts right in 4 pairs and GLM in 
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=\columnwidth]{figs/brick_pair_predictions.png}
+  \includegraphics[width=\columnwidth]{figs/fig2_brick_pair_compact_large_text.pdf}
   \caption{A VisDeception pair based on the same brick-production data~\cite{perils2025}. The normal version (001) is accepted by both models; the misleading version (002) is flagged only by MiMo.}
   \label{fig:brick-pair}
 \end{figure}
@@ -137,8 +137,8 @@ Misviz 003 is labeled non-misleading, but both models flag it (Figure~\ref{fig:m
 
 \begin{figure}[H]
   \centering
-  \includegraphics[height=2.7in,keepaspectratio]{figs/misviz_003_false_positive.png}
-  \caption{Misviz 003 is labeled non-misleading, but both models flag its missing absolute-count scale. The complete chart emphasizes peak timing~\cite{misviz2026}.}
+  \includegraphics[height=3.0in,keepaspectratio]{figs/2.png}
+  \caption{Misviz 003 (cropped; original title: ``Peak time of day for sports and leisure'') is labeled non-misleading, but both models flag its missing absolute-count scale~\cite{misviz2026}.}
   \label{fig:misviz-case}
 \end{figure}
 
