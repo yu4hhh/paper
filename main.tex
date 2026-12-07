@@ -37,19 +37,11 @@ In this sample, both models frequently flag normal charts, so high recall alone 
 \maketitle
 \raggedbottom
 
-Misleading visualizations are common in news, social media, and business reports.
-Pandey et al.\ showed that simple distortions such as truncated axes and exaggerated area encodings change readers' judgments~\cite{pandey2015deceptive}, and Lo et al.\ found that real-world deception stems from both deliberate manipulation and unintentional design errors~\cite{lo2022misinformed}.
-CALVI treats recognizing such traps as part of visualization literacy~\cite{ge2023calvi}.
+Visual distortions such as truncated axes and exaggerated area can alter readers' judgments~\cite{pandey2015deceptive}. Real-world misleading charts also arise from unintentional design errors~\cite{lo2022misinformed}; recognizing them is part of visualization literacy~\cite{ge2023calvi}.
 
-As MLLMs are applied to chart question answering, generation, and automated review, it is unclear whether they can read charts critically themselves.
-VisDeception pairs normal and misleading charts drawn from the same data and shows that misleading designs lower the QA accuracy of vision-language models~\cite{visdeception2025}, measuring how much models are \emph{misled}.
-Misviz collects real-world charts and frames detection as classification~\cite{misviz2026}.
-Each study uses a single data source and scores answers or labels only; neither asks whether a model can explain \emph{why} a chart misleads, what misreading it causes, and how to fix it.
+MLLMs are used for chart reading, yet their ability to audit designs is less clear. VisDeception tests how misleading chart pairs affect question answering~\cite{visdeception2025}, while Misviz frames real-world detection as classification~\cite{misviz2026}. We ask for evidence, likely misreadings, and repairs in addition to a verdict.
 
-We shift the question from whether models are misled to whether they can audit charts. Our contributions are:
-(1) a 100-chart cross-source benchmark stratified from three differently constructed datasets, preserving the VisDeception pairs;
-(2) a structured critique prompt that requires a verdict with evidence, cause, misreading, and fix, and explicitly allows a ``not misleading'' verdict;
-(3) an evaluation of two MLLMs using balanced accuracy, false positive rate, and pair consistency, which reveals a high-recall, high-false-positive tendency.
+We contribute (1) a 100-chart sample across three sources, preserving the VisDeception pairs; (2) a structured critique prompt that requests evidence, cause, misreading, and fix while allowing a ``not misleading'' verdict; and (3) an evaluation of two MLLMs using balanced accuracy, false positive rate, and pair consistency.
 
 \section{Approach / Method}
 
@@ -60,7 +52,7 @@ From Misviz we exclude charts with multiple misleading factors and stratify by t
 From CALVI we draw 12 normal and 12 misleading charts covering diverse types.
 Files are renamed so that names carry no label information, and the original binary labels serve as ground truth.
 
-\begin{table}[tb]
+\begin{table}[H]
   \caption{Composition of the 100-chart sampled set. Results use the 99 charts with valid responses from both models.}
   \label{tab:data}
   \scriptsize
@@ -79,19 +71,14 @@ Files are renamed so that names carry no label information, and the original bin
 \end{table}
 
 \subsection{Task and Prompt}
-Each request contains one image and the same prompt, with no dataset name, label, deception type, pairing, or CALVI question.
-The prompt casts the model as a visualization reviewer and lists aspects to check, such as axis range and direction, size--value correspondence, color and legend, dual axes and 3D, and ordering and aggregation.
-To discourage forced fault-finding, it states that a chart may be fine, that a non-zero baseline or dual axes alone do not prove deception, and that the model must not invent data or intent not visible in the image.
-The model returns JSON with a boolean verdict, confidence, an overall assessment, per-issue entries (type, evidence, cause, misreading, fix), and limitations.
+Each chart is queried independently with the same prompt; dataset name, label, deception type, pair, and CALVI question are withheld. The prompt covers axes, size encodings, color, legend, dual axes, 3D, ordering, and aggregation. It permits a non-misleading verdict and warns against inventing unseen data or intent. Responses are JSON with a verdict, confidence, assessment, issue evidence/cause/misreading/fix, and limitations.
 
 \subsection{Models and Settings}
 We evaluate MiMo-V2.6-Flash and GLM-5.3-Flash with identical images, prompt, and parameters (temperature 0, 8192 output tokens, raised to 16384 only for truncated requests), querying each chart independently.
 MiMo returns 100/100 valid responses and GLM 99/100, with one chart persistently truncated.
 
 \subsection{Metrics}
-Treating misleading charts as positive, we compute accuracy, recall, false positive rate (FPR, the share of normal charts judged misleading), and balanced accuracy (the mean of recall and specificity).
-Because Misviz is imbalanced, balanced accuracy and FPR are our primary metrics, reported per dataset.
-For VisDeception we also report pair consistency, the share of pairs in which both charts are judged correctly, which separates real detection from labeling everything as misleading.
+Treating misleading charts as positive, we report accuracy and recall, with balanced accuracy (mean recall and specificity) and false positive rate (FPR; share of normal charts flagged) as primary metrics. VisDeception pair consistency is the share of pairs in which both versions are judged correctly.
 
 \begin{figure*}[!t]
   \centering
@@ -125,12 +112,11 @@ False alarms follow the same pattern. On VisDeception, MiMo flags 20/24 normal c
     Overall & 99 & 65.2\% & 68.0\% \\
     \bottomrule
   \end{tabular}
-  \par\smallskip{\footnotesize One normal Misviz chart lacks a valid GLM response and is excluded for both models. The sampled set has 100 charts.}
+  \par\smallskip{\footnotesize One normal Misviz chart is excluded for both models.}
 \end{table}
 
 \subsection{Paired Distinction and an Illustrative Error}
 On the 24 VisDeception normal--misleading pairs, MiMo judges both members correctly in only 4 pairs and GLM in 7. MiMo flags all 24 misleading members but also 20 normal members; GLM flags 20 misleading and 14 normal members. In Figure~\ref{fig:brick-pair}, both accept the normal brick-production chart, but only MiMo flags the version with a compressed vertical range. Recall alone thus overstates discrimination between paired designs.
-Because the charts in each pair share data, flagging both versions fails the pair even when the altered version is correctly detected.
 
 \begin{figure}[H]
   \centering
@@ -139,7 +125,7 @@ Because the charts in each pair share data, flagging both versions fails the pai
   \label{fig:brick-pair}
 \end{figure}
 
-Misviz chart 003 is labeled non-misleading (Figure~\ref{fig:misviz-case}). Both models flag its lack of an absolute-count scale, a plausible concern for comparing sports by participation. The chart instead emphasizes peak time of day, making the verdict a false positive relative to its label.
+Both models flag the normal Misviz ridgeline chart 003 (Figure~\ref{fig:misviz-case}), citing its missing absolute-count scale. This objection assumes a count-comparison task; the chart emphasizes peak time.
 
 \begin{figure}[H]
   \centering
@@ -149,9 +135,11 @@ Misviz chart 003 is labeled non-misleading (Figure~\ref{fig:misviz-case}). Both 
 \end{figure}
 
 \section{Discussion \& Conclusion}
-On the common valid set of 99 charts, high recall also produces false alarms: MiMo finds 54/57 misleading charts but flags 27/42 normal charts. FPR and pair consistency add necessary context. Chart effects depend on the reading task~\cite{correll2020truncating}, and prompt definitions affect detection~\cite{alexander2024gpt4}. Future reviewers should give task-specific, actionable feedback~\cite{shin2024visualizationary}.
+On the common valid set of 99 charts, higher recall brings a larger false-alarm burden. MiMo detects 54/57 misleading charts but flags 27/42 normal charts; GLM misses more misleading charts while reducing false alarms. Pair consistency adds a stricter test because each normal--misleading pair shares data: only 4 MiMo and 7 GLM pairs are fully correct. Reporting these measures together reveals trade-offs that raw accuracy hides and helps assess whether a model could assist a chart reviewer.
 
-Limits include two models, 99 jointly valid charts from 100 sampled, differing source labels, six normal charts in the common Misviz subset, omitted CALVI questions~\cite{masry2022chartqa}, and no human ratings of critique quality. Future work should test prompts and task-specific judgments.
+The cases show why a critique must connect a design choice to a reading task. In the brick pair, changing the vertical range alters the apparent size of the trend. In Misviz 003, the models' count-scale objection is plausible for comparing participation, but the chart foregrounds peak timing. A useful warning should identify the affected inference, cite visible evidence, and propose a repair. Prior work finds task-dependent effects of truncated axes~\cite{correll2020truncating}, changes in detection under different prompt definitions~\cite{alexander2024gpt4}, and the value of actionable design feedback~\cite{shin2024visualizationary}.
+
+These findings have limits. We test two models on 99 jointly valid charts from 100 sampled; the common Misviz subset has only six normal charts. Source labels follow different criteria, and image-only prompting omits surrounding text and the original CALVI questions, which may change the intended reading~\cite{masry2022chartqa}. We did not obtain human ratings of explanation correctness or usefulness. Future work should add task annotations, expert critique ratings, prompt comparisons, and tests of whether model feedback improves revised charts.
 
 \clearpage
 
